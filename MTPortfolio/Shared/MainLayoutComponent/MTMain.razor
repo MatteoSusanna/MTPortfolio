@@ -1,0 +1,67 @@
+﻿@inherits MTMainBase;
+@using MTPortfolio.Shared.Component;
+@using MTPortfolio.FileHelper
+
+<main>
+    <section class="mb-4" id="progetti">
+        <MTPageTitle Title="Progetti." />
+
+        <div class="container d-flex align-items-center">
+            <div class="row">
+                @foreach (var card in PrintItem)
+                {
+                    <div class="col-md-4 mb-4 d-flex">
+                        <MTCard ImageUrl="@AttachFileHelper.GenerateB64(card.Image)" Name="@card.Name" Description="@card.Description" />
+                    </div>
+                }
+            </div>
+        </div>
+    </section>
+
+    <section class="mb-4" id="chiSono">
+        <div class="mtAboutContainerBefour"></div>
+        <div class="aboutContainer">
+            <MTPageTitle Title="Chi sono." />
+            <div style="width:100%; font-weight: 300; letter-spacing: 0.06em;font-size:17px;" class="d-flex justify-content-center align-items-center mb-4">
+                <div style="width:50%">
+                    Dopo aver concluso gli studi superiori, ho avviato la mia carriera nel settore ristorativo, ma la mia passione per la tecnologia mi ha portato a intraprendere un percorso formativo come Full-Stack Web Developer con Boolean. Attualmente lavoro in una software house, dove mi occupo dello sviluppo di applicazioni web utilizzando tecnologie come C#, .NET, Blazor, Bootstrap e JavaScript. Mi distinguo per la capacità di affrontare nuove sfide, unendo precisione e creatività nella creazione di soluzioni software efficienti e intuitive.
+                </div>
+            </div>
+        </div>
+        <div class="mtAboutContainerAfter"></div>
+    </section>
+
+
+    <section id="contatti">
+        <MTPageTitle Title="Contatti." />
+
+
+        <div class="container my-5">
+            <div class="form-container">
+                <!-- Campo Nome -->
+                <div class="form-group">
+                    <label for="nome">Nome</label>
+                    <input type="text" class="form-control" id="nome" placeholder="Inserisci il tuo nome" required @bind-value="Message.Name">
+                </div>
+
+                <!-- Campo Email -->
+                <div class="form-group my-3">
+                    <label for="email">Email</label>
+                    <input type="email" class="form-control" id="email" placeholder="Inserisci la tua email" required @bind-value="Message.Email">
+                </div>
+
+                <!-- Campo Messaggio -->
+                <div class="form-group">
+                    <label for="messaggio">Messaggio</label>
+                    <textarea class="form-control" id="messaggio" rows="4" placeholder="Scrivi il tuo messaggio" required @bind="Message.TextMessage"></textarea>
+                </div>
+
+                <!-- Email + Pulsante di invio -->
+                <div class="d-flex justify-content-between align-items-center mt-3">
+                    <span class="email-label">Matteo2784@gmail.com</span>
+                    <button type="button" class="btn btn-primary" @onclick="Save">Invia</button>
+                </div>
+            </div> 
+        </div>
+    </section>
+</main>

@@ -1,0 +1,70 @@
+﻿
+Microsoft Visual Studio Solution File, Format Version 12.00
+# Visual Studio Version 17
+VisualStudioVersion = 17.10.35013.160
+MinimumVisualStudioVersion = 10.0.40219.1
+Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "MTPortfolio", "MTPortfolio\MTPortfolio.csproj", "{3EF51686-D535-461C-A6C3-71059E893E23}"
+EndProject
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "Client", "Client", "{6BA5903E-F953-4B2A-B26B-B7F055019B9F}"
+EndProject
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "Manager", "Manager", "{7F1F6097-13EC-41ED-AC53-0C14B6C0706C}"
+EndProject
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "Repository", "Repository", "{15F37A51-FCDB-4C72-8FE9-788D0C22220F}"
+EndProject
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "Helper", "Helper", "{68DE1AD1-52B8-4E8D-A999-73D6C3241C2C}"
+EndProject
+Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "AppSettingsHelper", "AppSettingsHelper\AppSettingsHelper.csproj", "{A7EA1639-53C0-413A-BE6B-86C9588F22C4}"
+EndProject
+Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "MTPortfolio.Manager", "MTPortfolio.Manager\MTPortfolio.Manager.csproj", "{8B6A7014-2AE0-4A65-BB43-9990C9BA1021}"
+	ProjectSection(ProjectDependencies) = postProject
+		{F1BC91D2-A469-4FFA-8274-693451142F6C} = {F1BC91D2-A469-4FFA-8274-693451142F6C}
+	EndProjectSection
+EndProject
+Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "PPDB.Model", "PPDB.Model\PPDB.Model.csproj", "{F1BC91D2-A469-4FFA-8274-693451142F6C}"
+EndProject
+Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "MTPortfolio.Repository", "MTPortfolio.Repository\MTPortfolio.Repository.csproj", "{7B4122EC-1B2E-46E0-80E5-B159B400B194}"
+	ProjectSection(ProjectDependencies) = postProject
+		{F1BC91D2-A469-4FFA-8274-693451142F6C} = {F1BC91D2-A469-4FFA-8274-693451142F6C}
+	EndProjectSection
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|Any CPU = Debug|Any CPU
+		Release|Any CPU = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{3EF51686-D535-461C-A6C3-71059E893E23}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{3EF51686-D535-461C-A6C3-71059E893E23}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{3EF51686-D535-461C-A6C3-71059E893E23}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{3EF51686-D535-461C-A6C3-71059E893E23}.Release|Any CPU.Build.0 = Release|Any CPU
+		{A7EA1639-53C0-413A-BE6B-86C9588F22C4}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{A7EA1639-53C0-413A-BE6B-86C9588F22C4}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{A7EA1639-53C0-413A-BE6B-86C9588F22C4}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{A7EA1639-53C0-413A-BE6B-86C9588F22C4}.Release|Any CPU.Build.0 = Release|Any CPU
+		{8B6A7014-2AE0-4A65-BB43-9990C9BA1021}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{8B6A7014-2AE0-4A65-BB43-9990C9BA1021}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{8B6A7014-2AE0-4A65-BB43-9990C9BA1021}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{8B6A7014-2AE0-4A65-BB43-9990C9BA1021}.Release|Any CPU.Build.0 = Release|Any CPU
+		{F1BC91D2-A469-4FFA-8274-693451142F6C}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{F1BC91D2-A469-4FFA-8274-693451142F6C}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{F1BC91D2-A469-4FFA-8274-693451142F6C}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{F1BC91D2-A469-4FFA-8274-693451142F6C}.Release|Any CPU.Build.0 = Release|Any CPU
+		{7B4122EC-1B2E-46E0-80E5-B159B400B194}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{7B4122EC-1B2E-46E0-80E5-B159B400B194}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{7B4122EC-1B2E-46E0-80E5-B159B400B194}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{7B4122EC-1B2E-46E0-80E5-B159B400B194}.Release|Any CPU.Build.0 = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(SolutionProperties) = preSolution
+		HideSolutionNode = FALSE
+	EndGlobalSection
+	GlobalSection(NestedProjects) = preSolution
+		{3EF51686-D535-461C-A6C3-71059E893E23} = {6BA5903E-F953-4B2A-B26B-B7F055019B9F}
+		{A7EA1639-53C0-413A-BE6B-86C9588F22C4} = {68DE1AD1-52B8-4E8D-A999-73D6C3241C2C}
+		{8B6A7014-2AE0-4A65-BB43-9990C9BA1021} = {7F1F6097-13EC-41ED-AC53-0C14B6C0706C}
+		{F1BC91D2-A469-4FFA-8274-693451142F6C} = {15F37A51-FCDB-4C72-8FE9-788D0C22220F}
+		{7B4122EC-1B2E-46E0-80E5-B159B400B194} = {15F37A51-FCDB-4C72-8FE9-788D0C22220F}
+	EndGlobalSection
+	GlobalSection(ExtensibilityGlobals) = postSolution
+		SolutionGuid = {0741B632-EBB9-4EBD-94AA-207DE4F1414D}
+	EndGlobalSection
+EndGlobal

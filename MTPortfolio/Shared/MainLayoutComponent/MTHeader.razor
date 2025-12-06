@@ -1,0 +1,39 @@
+﻿@inject IJSRuntime JSRuntime
+
+<div class="mtHeaderContainer">
+    <MTLogin Visibility="loginVisibility" />
+    <div class="d-flex justify-content-end mtAdmin">
+        <a href="javascript:void(0)" @onclick="ModalVisibility">Area amministrativa</a>
+    </div>
+
+    <div class="mtLogo d-flex justify-content-center align-items-center">
+        <a href="/"><img src="css/img/logo.png" alt="logo" /></a>
+    </div>
+
+    <ul class="d-flex align-items-center justify-content-center bigMenu">
+        <li><a href="#progetti">Progetti.</a></li>
+        <li><a href="#chiSono">Chi sono.</a></li>
+        <li><a href="#contatti">Contatti.</a></li>
+    </ul>
+
+
+    <div class="containerMenuCell mt-2">
+        <ul class="d-flex flex-column align-items-center justify-content-center me-1 containerNavCell">
+            <li><a href="#progetti">Progetti.</a></li>
+            <li><a href="#chiSono">Chi sono.</a></li>
+            <li><a href="#contatti">Contatti.</a></li>
+        </ul>
+    </div>
+
+</div>
+
+@code {
+    protected bool loginVisibility = false;
+    protected void ModalVisibility() { loginVisibility = !loginVisibility; }
+
+    protected override async Task OnAfterRenderAsync(bool firstRender)
+    {
+        if (firstRender)
+            await JSRuntime.InvokeVoidAsync("eval", File.ReadAllText("./wwwroot/css/js/scrollSmooth.js"));
+    }
+}

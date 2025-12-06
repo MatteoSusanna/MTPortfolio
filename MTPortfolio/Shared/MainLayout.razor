@@ -1,0 +1,29 @@
+﻿@using MTPortfolio.Shared.MainLayoutComponent;
+@inherits MainLayoutBase
+
+<AuthorizeView>
+    <NotAuthorized>
+        <MTHeader />
+        <MTMain />
+        <button class="btn btn-dark rounded-button scroll-top-button" @onclick="ScrollToTop"><i class="fa-solid fa-arrow-up"></i></button>
+    </NotAuthorized>
+    <Authorized>
+         <PageTitle>MTPortfolio</PageTitle>
+
+        <div class="page">
+            <div class="sidebar">
+                <NavMenu />
+            </div>
+
+            <main>
+                <div class="top-row px-4">
+                    <a @onclick="LogOut" href="javascript:void(0)">Logout</a>
+                </div>
+
+                <article class="content px-4">
+                    @Body
+                </article>
+            </main>
+        </div>
+    </Authorized>
+</AuthorizeView>

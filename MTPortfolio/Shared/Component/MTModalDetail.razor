@@ -1,0 +1,21 @@
+﻿@inherits MTModalDetailBase
+
+
+<div class="modal-overlay" style="z-index: 1050;">
+    <div class="modal-dialog-centered" style="position: relative; z-index: 1051;">
+        <div class="modal-content" @onclick:stopPropagation>
+            <div class="modal-header">
+                <h5 class="modal-title">@Title</h5>
+                <button type="button" class="btn-close" @onclick="CloseModal" aria-label="Close">
+                    <span aria-hidden="true">&times;</span>
+                </button>
+            </div>
+            <div class="modal-body">
+                @BodyContent
+            </div>
+            <div class="modal-footer d-flex justify-content-end">
+                <button type="button" class="btn btn-secondary" @onclick="Save">Salva</button>
+            </div>
+        </div>
+    </div>
+</div>

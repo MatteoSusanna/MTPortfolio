@@ -1,0 +1,39 @@
+﻿@inherits ProjectBase
+@page "/project"
+@using MTPortfolio.Shared.Component;
+@using PPDB.Model.Entity
+@using MTPortfolio.FileHelper
+
+<MTGrid Items="Projects" ColumnNames="ColumnName" OnRowClick="EventCallback.Factory.Create<Print>(this, OnRowClick)" OnNew="EventCallback.Factory.Create<Print>(this, OnNew)" ShowNew="true"></MTGrid>
+
+@if (PrintSelected != null || PrintSelected?.Id == 0)
+{
+    <MTModalDetail PrintSelected="PrintSelected" OnClose="OnClose" OnSave="Save" Title="Dettaglio progetto">
+        <BodyContent>
+            <EditForm Model="@PrintSelected">
+                 <div class="mb-3">
+                    <label for="shortTextInput" class="form-label">Titolo</label>
+                    <InputText id="shortText" @bind-Value="PrintSelected.Name" class="form-control" />
+                </div>
+
+                <div class="mb-3">
+                    <label for="messageBox" class="form-label">Messaggio</label>
+                     <InputTextArea id="longText" @bind-Value="PrintSelected.Description" class="form-control" rows="3" />
+                </div> 
+
+                @if(PrintSelected.Image == null)
+                {
+                    <div class="mb-3">
+                        <label for="fileInput" class="form-label">Carica un'immagine</label>
+                        <InputFile OnChange="OnFileSelected" class="form-control"  type="file" id="fileInput" />
+                    </div>
+                }
+                else
+                {
+                    <img style="width:100px;height:100px;object-fit: cover;" src="@AttachFileHelper.GenerateB64(PrintSelected.Image)"/>
+                    <btn class="btn btn-danger" @onclick="@(() => PrintSelected.Image = null)">Annulla</btn>
+                }
+            </EditForm>
+        </BodyContent />
+    </MTModalDetail>
+}
